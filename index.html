@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Invitation - 21 April 2027</title>
+   <!-- Font Huruf Sambung Sangat Tipis & Elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Parisienne&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Musik Latar Belakang -->
+    <audio id="bg-music" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Tombol Musik On/Off Melayang -->
+    <button id="music-toggle" class="music-btn" title="Putar / Hentikan Musik">
+        🎵 <span id="music-status">OFF</span>
+    </button>
+
+    <!-- LAYAR 1: Amplop Pembuka (Sesuai Referensi Tema) -->
+    <div id="cover-screen" class="cover-screen">
+        <div class="cover-content">
+            <h1 class="cursive-title">Ciao!</h1>
+            <p class="subtitle">YOU'RE INVITED</p>
+            
+            <div class="envelope-wrapper" id="open-envelope">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">❤</div>
+                </div>
+                <p class="click-hint">KLIK AMPLOP UNTUK MEMBUKA</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYAR 2: Isi Utama Undangan -->
+    <main id="main-content" class="main-content hidden">
+        
+        <!-- Bagian Header & Foto Utama dengan Bingkai Scalloped -->
+        <section class="card hero-section">
+            <p class="small-caps">YOU'RE INVITED TO JOIN US AS WE CELEBRATE</p>
+            <h1 class="cursive-name">Birthday Party</h1>
+            <p class="event-tag">SPECIAL CELEBRATION</p>
+
+            <!-- Bingkai Foto Oval Scalloped Pink -->
+            <div class="scallop-frame-container">
+                <div class="scallop-outer">
+                    <div class="scallop-inner">
+                        <!-- Ganti src dengan foto yang berulang tahun -->
+                        <img src="image/hyein.jpg" alt="Foto Ulang Tahun" class="birthday-photo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail Tanggal & Lokasi -->
+            <div class="details-box">
+                <h2 class="cursive-heading">The Details</h2>
+                <div class="date-grid">
+                    <div class="date-item">
+                        <span>RABU</span>
+                        <strong>21 APRIL</strong>
+                        <span>2027</span>
+                    </div>
+                </div>
+                <p class="location-title">📍 LOKASI ACARA</p>
+                <p class="location-address"><strong>HYBE Headquarters</strong><br>42 Hangang-daero, Yongsan-gu, Seoul, South Korea</p>
+                <a href="https://maps.google.com/?q=HYBE+Corporation+Seoul" target="_blank" class="btn-maps">Buka Google Maps</a>
+            </div>
+        </section>
+
+        <!-- Bagian Galeri Foto (4 Foto + Fitur Perbesar) -->
+        <section class="card gallery-section">
+            <h2 class="cursive-heading">Our Memories</h2>
+            <p class="section-desc">Klik foto untuk memperbesar</p>
+            <div class="gallery-grid">
+                <div class="polaroid" onclick="openModal(this)">
+                    <img src="image/pic1.jpg" alt="Kenangan 1">
+                </div>
+                <div class="polaroid" onclick="openModal(this)">
+                    <img src="image/pic2.jpg" alt="Kenangan 2">
+                </div>
+                <div class="polaroid" onclick="openModal(this)">
+                    <img src="image/pic3.jpg" alt="Kenangan 3">
+                </div>
+                <div class="polaroid" onclick="openModal(this)">
+                    <img src="image/pic4.jpg" alt="Kenangan 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian RSVP Daftar Tamu & Pesan Ucapan -->
+        <section class="card rsvp-section">
+            <h2 class="cursive-heading">RSVP & Ucapan</h2>
+            <p class="section-desc">Konfirmasi kehadiran dan tulis pesan manis untuk yang berulang tahun</p>
+
+            <form id="rsvp-form" class="rsvp-form">
+                <input type="text" id="guest-name" placeholder="Nama Lengkap Kamu" required>
+                <select id="guest-status" required>
+                    <option value="" disabled selected>Konfirmasi Kehadiran...</option>
+                    <option value="Hadir">Ya, Saya Akan Hadir ✨</option>
+                    <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir 🙏</option>
+                </select>
+                <textarea id="guest-message" rows="3" placeholder="Tulis pesan & doa ulang tahun di sini..." required></textarea>
+                <button type="submit" class="btn-submit">Kirim Konfirmasi & Pesan</button>
+            </form>
+
+            <!-- Daftar Tamu & Pesan (Database Lokal Browser) -->
+            <div class="guestbook-container">
+                <div class="guestbook-header">
+                    <h3>Daftar Tamu & Pesan (<span id="guest-count">0</span>)</h3>
+                </div>
+                <div id="guest-list" class="guest-list">
+                    <!-- Daftar tamu akan muncul otomatis di sini -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Lightbox untuk Memperbesar Foto Galeri -->
+    <div id="photo-modal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

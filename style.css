@@ -1,0 +1,492 @@
+:root {
+    --buttermilk: #F6EBC3;
+    --icy-blue: #8FBFE3;
+    --pastel-pink: #F4B8C8;
+    --deep-pink: #D86C8A;
+    --cream-card: #FFFDF7;
+    --text-dark: #4A4A4A;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Latar Belakang Garis Pastel Vertikal sesuai gambar referensi */
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    background-color: #FFFDF9;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #CBE4F6 0px, #CBE4F6 16px,
+        #FFFFFF 16px, #FFFFFF 22px,
+        #F7D5DC 22px, #F7D5DC 30px,
+        #FFFFFF 30px, #FFFFFF 36px,
+        #F6EBC3 36px, #F6EBC3 54px,
+        #8FBFE3 54px, #8FBFE3 58px,
+        #FFFFFF 58px, #FFFFFF 66px,
+        #E2EBB8 66px, #E2EBB8 70px,
+        #FFFFFF 70px, #FFFFFF 76px
+    );
+    overflow-x: hidden;
+}
+
+/* Sembunyikan atau ganti kode di bagian font sambung style.css dengan ini */
+
+.cursive-title {
+    font-family: 'Parisienne', cursive;
+    font-weight: 400;
+    font-size: 5.5rem;
+    color: var(--deep-pink);
+    line-height: 1;
+    /* Membuat garis huruf terlihat lebih tajam dan tipis */
+    -webkit-font-smoothing: antialiased;
+}
+
+.cursive-name {
+    font-family: 'Parisienne', cursive;
+    font-weight: 400;
+    font-size: 4.5rem;
+    color: var(--deep-pink);
+    margin: 5px 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.cursive-heading {
+    font-family: 'Parisienne', cursive;
+    font-weight: 400;
+    font-size: 3.2rem;
+    color: var(--icy-blue);
+    margin-bottom: 10px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Tombol Musik Melayang */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background-color: var(--buttermilk);
+    border: 2px solid var(--icy-blue);
+    color: var(--text-dark);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+}
+
+/* LAYAR 1: Amplop Pembuka */
+.cover-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 900;
+    background: inherit;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    padding: 20px;
+}
+
+.cover-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 3px;
+    color: var(--deep-pink);
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.envelope-wrapper {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.envelope {
+    width: 300px;
+    height: 190px;
+    background: #EFE6D5;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 2px solid #E2D5BE;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #E5D9C3;
+}
+
+.wax-seal {
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle at 30% 30%, #ff5c8a, #c9184a);
+    border-radius: 50%;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffccd5;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    border: 3px solid #e03e6b;
+}
+
+.click-hint {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--deep-pink);
+    background: rgba(255,255,255,0.85);
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+/* LAYAR 2: Konten Utama */
+.main-content {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background-color: var(--cream-card);
+    border: 3px solid var(--icy-blue);
+    border-radius: 24px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(143, 191, 227, 0.25);
+    position: relative;
+}
+
+.small-caps {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+.event-tag {
+    display: inline-block;
+    background: var(--buttermilk);
+    color: var(--text-dark);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+/* Bingkai Foto Oval Scalloped Pink (Sesuai Gambar Referensi) */
+.scallop-frame-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 30px;
+}
+
+.scallop-outer {
+    width: 250px;
+    height: 320px;
+    padding: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #F7C6D4 65%, #F2A8BD 100%);
+    box-shadow: 0 0 0 6px #F7C6D4, 0 8px 20px rgba(0,0,0,0.1);
+    outline: 8px dotted #F7C6D4;
+    outline-offset: -2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scallop-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid #EFE8D8;
+    overflow: hidden;
+    background: #fff;
+}
+
+.birthday-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Kotak Detail Acara */
+.details-box {
+    background: var(--buttermilk);
+    border-radius: 18px;
+    padding: 25px 15px;
+    border: 2px dashed var(--icy-blue);
+}
+
+.date-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 15px 0;
+    padding: 10px;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.date-item span {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--icy-blue);
+    font-weight: 600;
+}
+
+.date-item strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--deep-pink);
+    margin: 4px 0;
+}
+
+.location-title {
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    color: var(--deep-pink);
+}
+
+.location-address {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 8px 0 18px;
+}
+
+.btn-maps {
+    display: inline-block;
+    background: var(--icy-blue);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-maps:hover {
+    background: #6ea8d3;
+}
+
+/* Galeri 4 Foto */
+.section-desc {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 10px 10px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+    transform: scale(1.04) rotate(1deg);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Form RSVP & Daftar Tamu */
+.rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--icy-blue);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    background: #fff;
+    outline: none;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+    border-color: var(--deep-pink);
+}
+
+.btn-submit {
+    background: var(--deep-pink);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+.guestbook-container {
+    text-align: left;
+    background: var(--buttermilk);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.guestbook-header h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    border-bottom: 2px solid rgba(143, 191, 227, 0.4);
+    padding-bottom: 8px;
+}
+
+.guest-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.guest-item {
+    background: #fff;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--icy-blue);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.guest-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.guest-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.badge-hadir {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-tidak {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.guest-msg {
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* Modal Lightbox Perbesar Foto */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 12px;
+    border: 4px solid var(--buttermilk);
+    animation: zoomIn 0.3s ease;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
